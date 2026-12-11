@@ -1,0 +1,19 @@
+ESCO Classifier for OJCP postings (unofficial) — NOTICE — VERSION 1.0.0 (12 Dec 2026)
+
+ESCO Classifier for OJCP postings. Originally created by Ligia Adam, ZORRI S.R.L. (ReLoop.me), 2026.
+
+Copyright 2026 ZORRI S.R.L.
+
+The Apache License, Version 2.0 (see LICENSE) covers the text of this skill only.
+
+ESCO: This service uses the ESCO classification of the European Commission. ESCO content, including occupation labels
+and URIs that appear in examples and test files, is (c) European Union and is reused under Commission Decision
+2011/833/EU on the reuse of Commission documents. It is not covered by the Apache License.
+
+ISCO-08: The International Standard Classification of Occupations 2008 is (c) International Labour Organization. It is
+not covered by the Apache License.
+
+"ReLoop.me" and "ZORRI" are names of ZORRI S.R.L. The Apache License grants no rights to use them (section 6).
+This skill is not part of the Open Job Context Protocol (OJCP) and is not endorsed by the OJCP project.
+
+ESCO Classifier for OJCP postings (unofficial) — NOTICE — VERSION 1.0.0 END
