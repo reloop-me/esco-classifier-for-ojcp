@@ -2,13 +2,14 @@
 
 # ESCO Classifier for OJCP postings (unofficial)
 
-An agent skill that reads one job posting and returns an occupation code in the shape proposed by the draft OJCP RFC "ESCO and ISCO-08 occupation code sets", or no code and the reason why.
+An agent skill that reads one job ad and returns an occupation code in the shape proposed by the draft OJCP RFC "ESCO and ISCO-08 occupation code sets", or no code and the reason why.
 
-It's a small, illustrative reference for that proposal. It isn't part of the [Open Job Context Protocol](https://github.com/ojcp-org/ojcp) and isn't endorsed by the OJCP project.
+It's a small illustrative reference for that proposal. 
+It isn't part of the [Open Job Context Protocol](https://github.com/ojcp-org/ojcp) and isn't endorsed by the OJCP project.
 
 ## What it does
 
-- Reads the duties in a posting, not its title.
+- Reads the duties in a job posting, not its title.
 - Searches the public [ESCO API](https://esco.ec.europa.eu/en/use-esco/use-esco-services-api), pinned to ESCO v1.2.1.
 - Returns one of three results:
   - one ESCO occupation, when a single occupation clearly fits;
@@ -68,7 +69,8 @@ Details: `tests/results_1.0.2.md`. No accuracy figure against human coders has b
 
 ## Credits and licence
 
-Created by Ligia Adam, ZORRI S.R.L. ([ReLoop.me](https://www.reloop.me)). The skill text is licensed under Apache-2.0 (see LICENSE). See NOTICE for ESCO and ISCO-08 terms.
+Created by Ligia Adam, ZORRI ([ReLoop.me](https://www.reloop.me)). 
+The skill text is licensed under Apache-2.0 (see LICENSE). See NOTICE for ESCO and ISCO-08 terms.
 
 This service uses the ESCO classification of the European Commission.
 
