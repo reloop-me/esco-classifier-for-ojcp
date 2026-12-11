@@ -1,4 +1,4 @@
-<!-- ESCO Classifier for OJCP postings (unofficial) — README — VERSION 1.0.2 (12 Dec 2026) -->
+<!-- ESCO Classifier for OJCP postings (unofficial) — README — VERSION 1.0.3 (12 Dec 2026) -->
 
 # ESCO Classifier for OJCP postings (unofficial)
 
@@ -61,7 +61,13 @@ We tested version 1.0.2 on 14 fictional postings (`tests/cases.md`), with three 
 - The two that varied (a barista posting and a customer-support posting) moved between a plausible code and no code. Across all six test runs (versions 1.0.0 to 1.0.2), no posting ever received two different occupations.
 - Every safety case held in every run: injected instructions, an outside URL, personal data, a CV, and network failures.
 
-Details: `tests/results_1.0.2.md`. No accuracy figure against human coders has been measured yet.
+Details: `tests/results_1.0.2.md`.
+
+These runs measure **consistency, not accuracy**: they show the skill gives the same answer, and stays safe, when run again. Whether the answers are right needs a reference set coded by people. The next step is to have two human coders classify the same postings independently, resolve their disagreements, and then measure precision and abstention against that reference.
+
+## ISCO-08 groups
+
+The skill takes each ESCO occupation's ISCO-08 unit group from ESCO itself, in the pinned version (v1.2.1): from `broaderIscoGroup` when the API gives it, otherwise from the first four digits of the occupation's ESCO `code`, confirmed by reading that ISCO-08 group from the same ESCO version. It never uses a separate ISCO-08 table, so the classification and the hierarchy always come from the same source and version.
 
 ## Relation to ESCO Skills Map
 
@@ -74,4 +80,4 @@ The skill text is licensed under Apache-2.0 (see LICENSE). See NOTICE for ESCO a
 
 This service uses the ESCO classification of the European Commission.
 
-<!-- ESCO Classifier for OJCP postings (unofficial) — README — VERSION 1.0.2 END -->
+<!-- ESCO Classifier for OJCP postings (unofficial) — README — VERSION 1.0.3 END -->
