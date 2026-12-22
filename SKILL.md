@@ -3,7 +3,9 @@ name: esco-classifier-for-ojcp
 description: Classify ONE job posting into an ESCO occupation or an ISCO-08 unit group, in the occupationalCategory shape of the draft OJCP RFC for ESCO and ISCO-08 code sets, or say honestly that it can't be classified. Use when someone wants an OJCP posting's occupationalCategory, an ESCO or ISCO-08 code for a job posting, or to classify a job posting for OJCP. Not for mapping skills, and not for CVs.
 ---
 
-<!-- ESCO Classifier for OJCP postings (unofficial) — VERSION 1.0.2 (12 Dec 2026)
+<!-- ESCO Classifier for OJCP postings (unofficial) — VERSION 1.0.3 (22 Dec 2026)
+  1.0.3: the ESCO `inCodeSet` identifier follows draft 4 of the RFC: ESCO's own page for the major version v1.2, so minor
+  releases share one code set. API calls stay pinned to v1.2.1. No change to the steps, scoring or decisions.
   1.0.2: rules made unambiguous after repeat runs 2 and 3 changed 4 of 14 decisions: definitions of covered, partial
   and none; "tied" means the top two only; the deduction applies only to the description's first sentence; a collapsed
   chain carries the kept member's own score; no-fit is checked before split; the employer-code duty test is defined;
@@ -15,7 +17,7 @@ description: Classify ONE job posting into an ESCO occupation or an ISCO-08 unit
   advanced practice, managing staff), so general roles don't tie with specialised siblings; (4) an HTTP error or a
   JSON error body counts as a failed call. Read limit 6 -> 7 for the confirmation read.
   1.0.0: first version, built from spec OJCP_ESCO_Classifier_Skill_spec v0.3 (12 Dec 2026). Pinned to ESCO v1.2.1.
-  Implements the draft OJCP RFC "ESCO and ISCO-08 occupation code sets" v0.1 (identifiers as written there).
+  Implements the draft OJCP RFC "ESCO and ISCO-08 occupation code sets", draft 4 (identifiers as written there).
   Licence: Apache-2.0 (see LICENSE and NOTICE). ESCO content © European Union; ISCO-08 © ILO. -->
 
 # ESCO Classifier for OJCP postings (unofficial)
@@ -126,7 +128,7 @@ ESCO:
     {
       "@type": "CategoryCode",
       "codeValue": "http://data.europa.eu/esco/occupation/<uuid returned by the API>",
-      "inCodeSet": "http://data.europa.eu/esco/concept-scheme/occupations#v1.2.1",
+      "inCodeSet": "https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12",
       "name": "<preferred label returned by the API, in the posting's language if ESCO has it, else English>"
     }
   ]
@@ -149,7 +151,7 @@ ISCO-08 (no `name`):
 
 No code: `{}`. Leave the field out. Never output `"occupationalCategory": []`.
 
-`inCodeSet` for ESCO is always exactly `http://data.europa.eu/esco/concept-scheme/occupations#v1.2.1`.
+`inCodeSet` for ESCO is always exactly `https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/esco-v12`.
 
 ### Block 2: classification notes
 
@@ -190,4 +192,4 @@ If an ISCO-08 code was given, add: "ISCO-08 © International Labour Organization
 
 Nothing else: no product links, prices or promotion.
 
-<!-- ESCO Classifier for OJCP postings (unofficial) — VERSION 1.0.2 END -->
+<!-- ESCO Classifier for OJCP postings (unofficial) — VERSION 1.0.3 END -->

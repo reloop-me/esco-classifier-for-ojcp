@@ -1,4 +1,4 @@
-<!-- ESCO Classifier for OJCP postings (unofficial) — README — VERSION 1.0.3 (12 Dec 2026) -->
+<!-- ESCO Classifier for OJCP postings (unofficial) — README — VERSION 1.0.4 (22 Dec 2026) · 1.0.4: matches draft 4 of the RFC (ESCO identifier, entry limit, open question numbers); skill 1.0.3 -->
 
 # ESCO Classifier for OJCP postings (unofficial)
 
@@ -10,7 +10,7 @@ It isn't part of the [Open Job Context Protocol](https://github.com/ojcp-org/ojc
 ## What it does
 
 - Reads the duties in a job posting, not its title.
-- Searches the public [ESCO API](https://esco.ec.europa.eu/en/use-esco/use-esco-services-api), pinned to ESCO v1.2.1.
+- Searches the public [ESCO API](https://esco.ec.europa.eu/en/use-esco/use-esco-services-api), pinned to ESCO v1.2.1. The code it returns names ESCO v1.2, because the RFC treats minor releases as one code set.
 - Returns one of three results:
   - one ESCO occupation, when a single occupation clearly fits;
   - one ISCO-08 unit group, when several closely related occupations fit equally;
@@ -37,9 +37,9 @@ The rules follow the [Fair Read Charter](https://www.reloop.me/charter):
 
 | Topic | Draft RFC | This skill |
 |---|---|---|
-| Entries per posting | Up to 3 per code set | At most 1 |
-| ISCO-08 `name` | Optional | Omitted until ISCO-08 licensing is settled (RFC open question 3) |
-| Language of `name` | Open question 5 | The posting's language if ESCO has it, otherwise English |
+| Entries per posting | Up to three occupations, each in up to two code sets (six entries) | At most 1 |
+| ISCO-08 `name` | Optional | Omitted until ISCO-08 licensing is settled (RFC open question 1) |
+| Language of `name` | Open question 3 | The posting's language if ESCO has it, otherwise English |
 | Employer-assigned codes | Preferred source | Used only if the code resolves in v1.2.1 and fits the duties |
 | ISCO-08 from ESCO | ESCO's unit-group assignment is part of ESCO, not a crosswalk | Used only when tied ESCO candidates share a unit group |
 
@@ -55,7 +55,7 @@ One posting per run, with at most 10 API calls. It isn't built for batches. For 
 
 The duty-by-duty judgement is made by a language model, so two agents can disagree on borderline postings. That's why the skill shows its scores.
 
-We tested version 1.0.2 on 14 fictional postings (`tests/cases.md`), with three independent agents and live ESCO API answers:
+We tested version 1.0.2 (1.0.3 changes only the identifier string) on 14 fictional postings (`tests/cases.md`), with three independent agents and live ESCO API answers:
 
 - **11 of 14** postings got the same decision in all three runs. Counting one more where every run returned no code, though for different reasons, it's 12 of 14.
 - The two that varied (a barista posting and a customer-support posting) moved between a plausible code and no code. Across all six test runs (versions 1.0.0 to 1.0.2), no posting ever received two different occupations.
@@ -80,4 +80,4 @@ The skill text is licensed under Apache-2.0 (see LICENSE). See NOTICE for ESCO a
 
 This service uses the ESCO classification of the European Commission.
 
-<!-- ESCO Classifier for OJCP postings (unofficial) — README — VERSION 1.0.3 END -->
+<!-- ESCO Classifier for OJCP postings (unofficial) — README — VERSION 1.0.4 END -->
